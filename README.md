@@ -40,6 +40,8 @@
 ├── mst.cpp                  # Implementasi algoritma Kruskal untuk jalur distribusi utama
 └── README.md                # Dokumentasi proyek
 
-##** Cara Compile & Menjalankan Program**
+---
+```text
+## Cara Compile & Menjalankan Program
 buka terminal di dalam folder proyek dan jalankan perintah berikut:
 g++ main.cpp tabelPaket.cpp sorting.cpp searching.cpp manifest.cpp riwayatTransaksi.cpp graph.cpp mst.cpp -o fasttrack.exe
