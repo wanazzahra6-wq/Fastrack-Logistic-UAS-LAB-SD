@@ -3,6 +3,7 @@
 #include "tabelPaket.h"
 #include "searching.h"
 #include "mst.h"
+#include "graph.h"
 
 using namespace std;
 
@@ -54,8 +55,17 @@ int main() {
             case 2: /* Hash Table (Double Hashing) */ break;
             case 3: menuPencarian(daftarPaket); break;  
             case 4: /* Manifest & Riwayat (Array & Hash) */ break;
-            case 5: /* Traversal Graf (BFS & DFS) */ break;
-            case 6: /* Shortest Path (Dijkstra) */ break;
+            case 5:
+                jaringan.bfs(0);
+                jaringan.dfs(0);
+                break;
+            case 6: {
+                int tujuan;
+                cout << "Masukkan kota tujuan (0-9): ";
+                cin >> tujuan;
+                jaringan.hitungRute(0, tujuan);
+                break;
+            }
             case 7: menuPohonMerentangMinimum(); break;  
             case 0: cout << "Terima kasih." << endl; break;
             default: cout << "Pilihan tidak valid." << endl;
