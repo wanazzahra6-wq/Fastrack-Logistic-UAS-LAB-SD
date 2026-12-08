@@ -1,7 +1,5 @@
 # FastTrack Logistics — Sistem Manajemen Logistik & Pengiriman Paket
 
-Aplikasi berbasis terminal (*Command Line Interface*) menggunakan bahasa **C++** yang dikembangkan untuk memenuhi tugas **Ujian Akhir Semester (UAS) Praktikum Struktur Data** (Program Studi S1 Ilmu Komputer, Universitas Sumatera Utara — Semester Ganjil T.A. 2026/2027).
-
 **FastTrack Logistics** membantu admin gudang mengelola data paket, mengurutkan dan mencari paket, mengatur muatan manifest kurir, mencatat riwayat transaksi, menelusuri jaringan kantor cabang, menghitung rute terpendek beserta ongkos kirim, hingga merancang jalur distribusi utama antarkota.
 
 ---
