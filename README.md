@@ -12,9 +12,13 @@
 ## Anggota Kelompok & Pembagian Tugas
 
 | Peran | Nama | NIM | Tugas & Modul yang Dikerjakan |
+
 | **Ketua (Anggota 1)** | Wan Azzahra Putri Zalfi | 251401092 | Setup repository GitHub, integrasi seluruh modul (`main.cpp`), **Fitur 1** (Merge Sort daftar paket), dan **Fitur 4** (Manajemen manifest kurir menggunakan `std::vector`) |
+
 | **Anggota 2** | Rizqa Faiza | 251401074 | **Fitur 2** (Master data paket dengan Hash Table / Double Hashing), **Fitur 4** (Riwayat transaksi pengiriman dengan Hash Table), dan penyusunan `README.md` |
+
 | **Anggota 3** | Mella Vonia | 251401005 | Representasi **Graf** jaringan 10 cabang, **Fitur 5** (Penelusuran BFS & DFS), dan **Fitur 6** (Rute terpendek & ongkos kirim menggunakan algoritma Dijkstra) |
+
 | **Anggota 4** | Naila Azzahra  | 251401026 | **Fitur 3** (Pencarian paket berdasarkan nama/kategori/biaya), **Fitur 7** (Minimum Spanning Tree dengan algoritma Kruskal), dan kerangka menu utama |
 
 ---
