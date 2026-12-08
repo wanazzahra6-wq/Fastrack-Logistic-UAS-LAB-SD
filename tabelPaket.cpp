@@ -38,16 +38,15 @@ void HashTable::insert(int key, barang value){
     }
 }
 
-void HashTable::search(int key){
+barang HashTable::search(int key, bool ditemukan){
     int index=hash1(key);
     int step = hash2(key);
     int initialindex=index;
 
     while(status[index]!=0){
         if(status[index]==1 && table[index].first == key){
-            cout << key << "\t" << table[index].second.nama << "\t" 
-            << table[index].second.kategori << "\t\t" << table[index].second.harga << endl;
-            return;
+            ditemukan =true;
+            return table[index].second;
         }
 
         index=(index + step)%TABLE_SIZE;
@@ -58,6 +57,8 @@ void HashTable::search(int key){
     }
 
     cout << "Data tidak ditemukan" << endl;
+    ditemukan = false;
+    return barang{};
 }
 
 void isi(HashTable& ht){

@@ -68,7 +68,9 @@ int main() {
                 int id;
                 cout << "Masukkan ID paket: ";
                 cin >> id;
-                ht.search(id);
+                barang hasil=ht.search(id,false);
+                cout << id << "\t" << hasil.nama << "\t" 
+                << hasil.kategori << "\t\t" << hasil.harga;
                 break;
             }
             case 3: menuPencarian(daftarPaket); break;  
