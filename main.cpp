@@ -88,7 +88,7 @@ int main() {
                 int id;
                 cout << "Masukkan ID paket: ";
                 cin >> id;
-                barang hasil = ht.search(id);
+                barang hasil = ht.search(id, false);
                 if (hasil.nama != "") {
                     cout << "\n=== Paket Ditemukan ===" << endl;
                     cout << "ID Paket : " << id << endl;
@@ -123,7 +123,7 @@ int main() {
                             int idPaket;
                             cout << "Masukkan ID Paket (101 - 120): ";
                             cin >> idPaket;
-                            barang itemDitemukan = ht.search(idPaket);
+                            barang itemDitemukan = ht.search(idPaket, false);
                             if (itemDitemukan.nama != "") {
                                 tambahKeManifest(manifestKurir, idPaket, itemDitemukan);
                             }

@@ -38,13 +38,14 @@ void HashTable::insert(int key, barang value){
     }
 }
 
-barang HashTable::search(int key){
+barang HashTable::search(int key, bool ditemukan){
     int index=hash1(key);
     int step = hash2(key);
     int initialindex=index;
 
     while(status[index]!=0){
         if(status[index]==1 && table[index].first == key){
+            ditemukan =true;
             return table[index].second;
         }
 
@@ -56,6 +57,8 @@ barang HashTable::search(int key){
     }
 
     cout << "Data tidak ditemukan" << endl;
+    ditemukan = false;
+    return barang{};
 }
 
 void isi(HashTable& ht){
