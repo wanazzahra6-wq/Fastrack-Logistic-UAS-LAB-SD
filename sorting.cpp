@@ -4,10 +4,10 @@
 
 using namespace std;
 
-vector<pair<int, barang>> buatListPaket(const barang daftarbarang[], int jumlah) {
+vector<pair<int, barang>> buatListPaket(const barang daftarBarang[], int jumlah) {
     vector<pair<int, barang>> listPaket;
     for (int i = 0; i < jumlah; i++) {
-        listPaket.push_back(make_pair(101 + i, daftarbarang[i]));
+        listPaket.push_back(make_pair(101 + i, daftarBarang[i]));
     }
     return listPaket;
 }
@@ -30,9 +30,9 @@ static void merge(vector<pair<int, barang>>& arr, int left, int mid, int right, 
             } else {
                 pilihKiri = L[i].second.harga <= R[j].second.harga;
             }
-        } else if (mode == 2) { // Urut Biaya Termurah -> Termahal
+        } else if (mode == 2) { 
             pilihKiri = L[i].second.harga <= R[j].second.harga;
-        } else if (mode == 3) { // Urut Biaya Termahal -> Termurah
+        } else if (mode == 3) { 
             pilihKiri = L[i].second.harga >= R[j].second.harga;
         }
 

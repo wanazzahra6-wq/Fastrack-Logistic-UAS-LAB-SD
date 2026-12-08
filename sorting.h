@@ -5,7 +5,7 @@
 #include <vector>
 #include <utility>
 
-std::vector<std::pair<int, barang>> buatListPaket(const barang daftarbarang[], int jumlah);
+std::vector<std::pair<int, barang>> buatListPaket(const barang daftarBarang[], int jumlah);
 
 void mergeSortPaket(std::vector<std::pair<int, barang>>& arr, int left, int right, int mode);
 
