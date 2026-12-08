@@ -1,11 +1,13 @@
-#include "tabelPaket.h"
 #include <iostream>
+#include <vector>
+#include "tabelPaket.h"
+#include "searching.h"
+#include "mst.h"
 
 using namespace std;
 
-int main(){
-    HashTable ht;
-    barang daftarbarang[20]={
+int main() {
+    barang daftarBarang[20] = {
         {"Laptop Kerja 14 Inch","Elektronik",45000},
         {"Monitor LED 24 Inch","Elektronik",65000},
         {"Keyboard Mechanical","Elektronik",25000},
@@ -28,10 +30,37 @@ int main(){
         {"Rendang Kemasan Vakum","Makanan",28000}
     };
 
-    int id=101;
-
-    for(int i=0; i<TABLE_SIZE; i++){
-        ht.insert(id,daftarbarang[i]);
-        id++;
+    vector<pair<int, barang>> daftarPaket;
+    for (int i = 0; i < 20; i++) {
+        daftarPaket.push_back(make_pair(101 + i, daftarBarang[i]));
     }
+
+    int pilihan;
+    do {
+        cout << "\n===== FastTrack Logistics =====" << endl;
+        cout << "1. Urutkan daftar paket" << endl;
+        cout << "2. Cari paket berdasarkan ID" << endl;
+        cout << "3. Cari paket berdasarkan nama/kategori/biaya" << endl;
+        cout << "4. Manifest kurir & riwayat transaksi" << endl;
+        cout << "5. Telusuri jaringan cabang" << endl;
+        cout << "6. Rute terpendek & ongkos kirim" << endl;
+        cout << "7. Jalur distribusi utama" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilih: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1: /* Sorting (Merge Sort) */ break;
+            case 2: /* Hash Table (Double Hashing) */ break;
+            case 3: menuPencarian(daftarPaket); break;  
+            case 4: /* Manifest & Riwayat (Array & Hash) */ break;
+            case 5: /* Traversal Graf (BFS & DFS) */ break;
+            case 6: /* Shortest Path (Dijkstra) */ break;
+            case 7: menuPohonMerentangMinimum(); break;  
+            case 0: cout << "Terima kasih." << endl; break;
+            default: cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilihan != 0);
+
+    return 0;
 }
