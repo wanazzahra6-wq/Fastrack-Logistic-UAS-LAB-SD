@@ -1,10 +1,13 @@
 #include <iostream>
 #include <vector>
+#include <string>
 #include "tabelPaket.h"
-#include "searching.h"
-#include "mst.h"
-#include "graph.h"
+#include "sorting.h"
+#include "manifest.h"
 #include "riwayatTransaksi.h"
+#include "searching.h"
+#include "graph.h"
+#include "mst.h"
 
 using namespace std;
 
