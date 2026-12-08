@@ -6,7 +6,7 @@
 
 ## Link Video Presentasi & Live Demo
 
-- **YouTube:** *(Tempelkan link video YouTube di sini — format judul: `UAS StrukturData_FastTrack Logistics_TidakNormal`)*
+- **YouTube:** *https://youtu.be/DHZDLTOcaL4*
 
 ---
 
