@@ -44,6 +44,8 @@ int main() {
     for (int i = 0; i < 20; i++) {
         daftarPaket.push_back(make_pair(101 + i, daftarBarang[i]));
     }
+        Graph jaringan(10);
+    bangunJaringan(jaringan);
 
     int pilihan;
     do {
