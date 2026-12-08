@@ -38,14 +38,16 @@ void HashTable::insert(int key, barang value){
     }
 }
 
-barang HashTable::search(int key){
+void HashTable::search(int key){
     int index=hash1(key);
     int step = hash2(key);
     int initialindex=index;
 
     while(status[index]!=0){
         if(status[index]==1 && table[index].first == key){
-            return table[index].second;
+            cout << key << "\t" << table[index].second.nama << "\t" 
+            << table[index].second.kategori << "\t\t" << table[index].second.harga << endl;
+            return;
         }
 
         index=(index + step)%TABLE_SIZE;

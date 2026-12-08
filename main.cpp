@@ -69,6 +69,7 @@ int main() {
                 cout << "Masukkan ID paket: ";
                 cin >> id;
                 ht.search(id);
+                break;
             }
             case 3: menuPencarian(daftarPaket); break;  
             case 4: /* Manifest & Riwayat (Array & Hash) */ break;
