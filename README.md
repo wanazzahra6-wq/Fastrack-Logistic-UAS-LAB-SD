@@ -5,6 +5,7 @@
 ---
 
 ## Link Video Presentasi & Live Demo
+
 - **YouTube:** *(Tempelkan link video YouTube di sini — format judul: `UAS StrukturData_FastTrack Logistics_TidakNormal`)*
 
 ---
@@ -19,6 +20,7 @@
 | **Anggota 4** | Naila Azzahra | 251401026 | **Fitur 3** (Pencarian paket berdasarkan nama/kategori/biaya), **Fitur 7** (Minimum Spanning Tree dengan algoritma Kruskal), dan kerangka menu utama |
 
 ---
+
 ## Struktur File Proyek
 
 ```text
@@ -39,9 +41,26 @@
 ├── mst.h                    # Header fungsi Minimum Spanning Tree
 ├── mst.cpp                  # Implementasi algoritma Kruskal untuk jalur distribusi utama
 └── README.md                # Dokumentasi proyek
+```
 
 ---
-```text
+
 ## Cara Compile & Menjalankan Program
-buka terminal di dalam folder proyek dan jalankan perintah berikut:
-g++ main.cpp tabelPaket.cpp sorting.cpp searching.cpp manifest.cpp riwayatTransaksi.cpp graph.cpp mst.cpp -o fasttrack.exe
+
+1. Buka terminal atau Command Prompt di dalam folder proyek.
+2. Jalankan perintah berikut untuk melakukan kompilasi seluruh file sumber:
+
+   ```bash
+   g++ main.cpp tabelPaket.cpp sorting.cpp searching.cpp manifest.cpp riwayatTransaksi.cpp graph.cpp mst.cpp -o fasttrack.exe
+   ```
+
+3. Jalankan program yang telah dikompilasi:
+
+   - **Windows (CMD / PowerShell):**
+     ```bash
+     fasttrack.exe
+     ```
+   - **Linux / macOS / Git Bash:**
+     ```bash
+     ./fasttrack.exe
+     ```
