@@ -44,8 +44,11 @@ int main() {
     for (int i = 0; i < 20; i++) {
         daftarPaket.push_back(make_pair(101 + i, daftarBarang[i]));
     }
-        Graph jaringan(10);
+
+    Graph jaringan(10);
     bangunJaringan(jaringan);
+
+    vector<pair<int, barang>> manifestKurir;
 
     int pilihan;
     do {
@@ -62,20 +65,112 @@ int main() {
         cin >> pilihan;
 
         switch (pilihan) {
-            case 1: /* Sorting (Merge Sort) */ break;
+            case 1: {
+                int modeSort;
+                cout << "\n=== Urutkan Daftar Paket (Merge Sort) ===" << endl;
+                cout << "1. Kategori (A - Z)" << endl;
+                cout << "2. Biaya Termurah -> Termahal" << endl;
+                cout << "3. Biaya Termahal -> Termurah" << endl;
+                cout << "Pilih metode [1-3]: ";
+                cin >> modeSort;
+
+                if (modeSort >= 1 && modeSort <= 3) {
+                    vector<pair<int, barang>> hasilSort = daftarPaket;
+                    mergeSortPaket(hasilSort, 0, hasilSort.size() - 1, modeSort);
+                    tampilkanTabelPaket(hasilSort);
+                } else {
+                    cout << "Pilihan pengurutan tidak valid." << endl;
+                }
+                break;
+            }
+
             case 2: {
-                
                 int id;
                 cout << "Masukkan ID paket: ";
                 cin >> id;
-                ht.search(id);
+                barang hasil = ht.search(id);
+                if (hasil.nama != "") {
+                    cout << "\n=== Paket Ditemukan ===" << endl;
+                    cout << "ID Paket : " << id << endl;
+                    cout << "Nama     : " << hasil.nama << endl;
+                    cout << "Kategori : " << hasil.kategori << endl;
+                    cout << "Biaya    : Rp " << hasil.harga << endl;
+                } else {
+                    cout << "Paket dengan ID " << id << " tidak ditemukan." << endl;
+                }
+                break;
             }
-            case 3: menuPencarian(daftarPaket); break;  
-            case 4: /* Manifest & Riwayat (Array & Hash) */ break;
+
+            case 3:
+                menuPencarian(daftarPaket);
+                break;
+
+            case 4: {
+                int subMenu;
+                do {
+                    cout << "\n=== Manifest Kurir & Riwayat Transaksi ===" << endl;
+                    cout << "1. Tambah paket ke manifest" << endl;
+                    cout << "2. Hapus paket dari manifest" << endl;
+                    cout << "3. Lihat daftar muatan saat ini" << endl;
+                    cout << "4. Proses pengiriman & buat transaksi" << endl;
+                    cout << "5. Cari riwayat berdasarkan ID Transaksi" << endl;
+                    cout << "0. Kembali ke menu utama" << endl;
+                    cout << "Pilih [0-5]: ";
+                    cin >> subMenu;
+
+                    switch (subMenu) {
+                        case 1: {
+                            int idPaket;
+                            cout << "Masukkan ID Paket (101 - 120): ";
+                            cin >> idPaket;
+                            barang itemDitemukan = ht.search(idPaket);
+                            if (itemDitemukan.nama != "") {
+                                tambahKeManifest(manifestKurir, idPaket, itemDitemukan);
+                            }
+                            break;
+                        }
+                        case 2: {
+                            int idPaket;
+                            cout << "Masukkan ID Paket yang akan dihapus: ";
+                            cin >> idPaket;
+                            hapusDariManifest(manifestKurir, idPaket);
+                            break;
+                        }
+                        case 3:
+                            tampilkanManifest(manifestKurir);
+                            break;
+                        case 4: {
+                            int tujuan;
+                            cout << "Masukkan Titik Cabang Tujuan (1 - 9): ";
+                            cin >> tujuan;
+                            int jarakKm = jaringan.hitungRute(0, tujuan);
+                            Transaksi trxBaru;
+                            if (prosesPengiriman(manifestKurir, tujuan, jarakKm, trxBaru)) {
+                                rp.insert(trxBaru);
+                            }
+                            break;
+                        }
+                        case 5: {
+                            string idTrx;
+                            cout << "Masukkan ID Transaksi (contoh: TRX-1001): ";
+                            cin >> idTrx;
+                            rp.search(idTrx);
+                            break;
+                        }
+                        case 0:
+                            break;
+                        default:
+                            cout << "Pilihan tidak valid." << endl;
+                    }
+                } while (subMenu != 0);
+                break;
+            }
+
             case 5:
                 jaringan.bfs(0);
                 jaringan.dfs(0);
                 break;
+
             case 6: {
                 int tujuan;
                 cout << "Masukkan kota tujuan (0-9): ";
@@ -83,9 +178,17 @@ int main() {
                 jaringan.hitungRute(0, tujuan);
                 break;
             }
-            case 7: menuPohonMerentangMinimum(); break;  
-            case 0: cout << "Terima kasih." << endl; break;
-            default: cout << "Pilihan tidak valid." << endl;
+
+            case 7:
+                menuPohonMerentangMinimum();
+                break;
+
+            case 0:
+                cout << "Terima kasih." << endl;
+                break;
+
+            default:
+                cout << "Pilihan tidak valid." << endl;
         }
     } while (pilihan != 0);
 
