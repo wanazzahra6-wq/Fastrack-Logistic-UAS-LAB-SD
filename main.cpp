@@ -3,10 +3,17 @@
 #include "tabelPaket.h"
 #include "searching.h"
 #include "mst.h"
+#include "graph.h"
+#include "riwayatTransaksi.h"
 
 using namespace std;
 
 int main() {
+    HashTable ht;
+    RiwayatPengiriman rp;
+
+    isi(ht);
+
     barang daftarBarang[20] = {
         {"Laptop Kerja 14 Inch","Elektronik",45000},
         {"Monitor LED 24 Inch","Elektronik",65000},
@@ -51,11 +58,26 @@ int main() {
 
         switch (pilihan) {
             case 1: /* Sorting (Merge Sort) */ break;
-            case 2: /* Hash Table (Double Hashing) */ break;
+            case 2: {
+                
+                int id;
+                cout << "Masukkan ID paket: ";
+                cin >> id;
+                ht.search(id);
+            }
             case 3: menuPencarian(daftarPaket); break;  
             case 4: /* Manifest & Riwayat (Array & Hash) */ break;
-            case 5: /* Traversal Graf (BFS & DFS) */ break;
-            case 6: /* Shortest Path (Dijkstra) */ break;
+            case 5:
+                jaringan.bfs(0);
+                jaringan.dfs(0);
+                break;
+            case 6: {
+                int tujuan;
+                cout << "Masukkan kota tujuan (0-9): ";
+                cin >> tujuan;
+                jaringan.hitungRute(0, tujuan);
+                break;
+            }
             case 7: menuPohonMerentangMinimum(); break;  
             case 0: cout << "Terima kasih." << endl; break;
             default: cout << "Pilihan tidak valid." << endl;

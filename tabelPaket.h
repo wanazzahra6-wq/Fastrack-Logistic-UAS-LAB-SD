@@ -26,6 +26,8 @@ class HashTable{
     public:
         HashTable();
         void insert(int key, barang value);
-        void search(int key);
+        barang search(int key);
 };
+
+void isi(HashTable& ht);
 #endif
